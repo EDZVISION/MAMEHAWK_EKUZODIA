@@ -10,14 +10,13 @@ on:
         description: 'Branch ou tag do TASEmulators/BizHawk'
         default: 'master'
 
-env:
-  CC: clang-18
-  SDL2_VERSION: "2.30.11"
-
 jobs:
   build-bizhawk-waterbox-mame:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    env:
+      CC: clang-18
+      SDL2_VERSION: "2.30.11"
     permissions:
       contents: write
     outputs:
@@ -988,7 +987,7 @@ jobs:
           set -euo pipefail
           git clone --depth 1 --recursive https://github.com/libretro/supermodel.git supermodel
           make -C supermodel platform=win -j"$(nproc)" \
-            LDFLAGS="-static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic"
+            LDFLAGS="-shared -static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic"
           DLL="$(find supermodel -name 'supermodel_libretro.dll' | head -n 1)"; test -n "$DLL"
           mkdir -p supermodel-dist && cp -f "$DLL" supermodel-dist/supermodel_libretro.dll
           if [ -f supermodel/Config/Games.xml ]; then
@@ -1007,27 +1006,36 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
+      - name: Configurar ambiente MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Instalar Vulkan SDK (glslc exigido pelo CMake do Keisho)
+        uses: jakoch/install-vulkan-sdk-action@v1
+        with:
+          install_runtime: true
+          cache: true
       - name: Compilar keisho_libretro.dll via MSVC (Keisho-Emu/Keisho Sega Model 2 + Ponte Libretro C++20)
         shell: bash
         run: |
           set -euo pipefail
           git clone --depth 1 --recursive https://github.com/Keisho-Emu/Keisho.git keisho
           python -c 'import base64,sys,zlib; open("keisho/keisho_libretro.cpp","wb").write(zlib.decompress(base64.b85decode("".join(sys.stdin.read().split()))))' <<'B85/EOF'
-          c-p;O>u%e)w*GBD#cBo!q||XN<<it{GUzo^>~<zdI(xSm3<O%DZKAquic0KhdvG4&JmGngjYU!tB}<MS%sKO;v8Z+9;^N{W`Du=h;45X>BJn~t<y7!w=%*?C?|=UfTqm)h@Ig1j>!(lM5pYUENC_wK56O1;Hp-9GPq1$3oWRE<pdq++|L6!lusMN%aVkheQ5wl$%BCSp1ocS<G!sNH{FOzn7ZHEKVw%BI`N(M;P!3i`Be;F@;rQr%bd@v61c?I@CNZ^#{hwIuhj~EZg`bIl#p1Hj6wq0tiL-d#q+*HLLc)2%nOH<-<BWwgTV;aQS|b`Id}X#|DT!;(YYOkEFA{#)@BhSR;CTy@dHS8Tx41vjUhrlF$yUR~p56Z`pfeUz_{ZD#
-          x4-=6{qpkGd;9Cv`(NLJQwiSVNpv(P5%q%UaIx2T!IQ`f6B1Bfe^+VjYBwxtyvLDtJDR;LnF%$7YZO_M$ALFZ2oK~t8fJ7uA4mP4XdJMa@|YqEEbm|Me?4|9-`u?Ybn~0{^7=i{rJy{9z1Mr-c>(pqETz5`gdts~2^V%lVFx1-g0pEZsOMSM9n091g-oohy@1Y09*RBNwoAh@!E;}LoGG3P6OYBS1itlqeiCN_`~~4~fRl{yl^2tUPTF7HQJ%3RZoIuCAqzY-Fvhppq~Dt+NeD5efj7&;FePG9G)}|B|BA$%_+rxkF=-emgJe#Vhzh<!6Z1G@^Oy!OB^mYZSs-QATNjkg7s70g$a0+)8%xqzm=FO3{VzOD1WQ`1(e4r~V(}cU
-          36gvoQkbRKOZ||MC=Dsfpxq+KUFq}<{Vje>8dP;V)SoWrwT-PF0o8PuumBDMA_%Hse^E~W{%H(rM3De>h*e4hIs-X?)`8MR<2%Na7;~p5Y^!v#9|Z$Lg*_?RWn;m9#{!yooX$AS7AT-;+W<<Dav+UoHHHJwwx>+^i!MDR4_M;qAriL5V&R;50zx_y11O$23N%D$$*n@BMEHiqg$Ql5=A3a7(X7iT7N@!J(j*K~4!$xd3xRcFT#abW(U>m`rv&tl`P67&aX^>mGb-t;RSjCk5a#&o`BS)n7-y~ElR9~0%wVotHn7y)4|CnHEr<4X$)}z-aGRcmx%v1YllE}QrJn0-1z#qD@mMXNF!yl%QZvkat=7^PIg7=y>xoO4don7f`D{jc
-          E3F>-%c{TmtR&RgX6_mJ1}@;_#2Jl-qlsF9)>f!eP2`TpJc-8RD-zK+L=eoJF!%JTJZUGqO{rfHVXCZ~oyY9oIrUP(Ur4sa{doLQt<2a5y-3$ZBh76x6E|}Gr5rny%!DqfIvj&eJXelU!;<+NL!l&QF%F!cbB?h*r-Z`=IOS`Zx#nKV>7AD?*i3kN3KuXVVMaF)1#v}GqblmsgapzznYWBWoe-qmRY^7;V`#uWPoirg7It5*09Dso$uGetalis1Xx2!}*(!U(xEYi^HUq1iy!-p*M7Ev}U|-SO*sfX2Uw@4LwEMkp{a&x#<}9!@_oUzJRTd4?JX?5E;(xWW0FGc!xnmE1N^cC8QMmUIQ=RgM>W22x5G&7=$iYNYEL$7eDz9Lw
-          F|?{^H>a)h)*j~by%sUM$au$ibWb={a=P5q@68epI($ej64*~+Y=nS0N|f`2dwvp7!0FhNZd+4Nmn;*Rl@5UVwu*_O{KlZQ(xJ*;7FLQqDZR(3$axHc=U57$yMFYGMm-6B^s5OMVu4y@H{kOrIrl{3E%|(Uetv##m9NsJ4El-`E+AdPK8%*{-sKbH%^WVkN|$hX3Fmej!L%Z9&P)nzCO(eje>r>yi^Gc-lJGlNbNqddKc^l2IQK*`u_KatBqm`pFD7-F6<^Bc*9#KIG=zPBF#uIc3fW5m7b*kzA&F8;3}7@I%?98MM>AW`Rev!|6BY~4Px4s6<ppj@<rv^w0WU6~Aj$q1{W&DU2HnA0`yC0@P|5Hqy1-=S0|qaku4n@6>C<ww
-          TU0Tr3SUYJT_WSI5!T4y&}@N2aIke^@Xa{!(HY2o2@X9xo59bhvy~Gkh$J0Lhna%zq)TzMJfCFZg>1dF)`UoR*zi<oKEPSAiK%2b+(Ejn4AY}w@)b*zWsJW09uEMlJ9rAC;pxmCz-R#O>8Td@L(R9|+9)?drLv?-nf_wPDelau4H$hGX>bVD9;e%X5sO)rN9Z#F2VF#Di9~AH3XW>Z{XITtoshB&HfH2Jk3F(v+1i}^faUu<k6$iX2K!`b6!zqPP|2E+FvN8Ik*JiUCvJVpwuKER_voZ!_u1JwPGmTOv(wY#Q#rNk6TDOwCU9YvPQy@JIZQdtXe{7oAj`s|827o!zF^z2>(LpTozr<{fjJ;dY+bJ2lhg{60W6sPP;4MmXG|<`
-          Muf?R7?4Hm4ng3I+~ax_$nBCI`aH!&P*vrbB?k_B_oOT^;rn-Z(k$DHlsW15)RM~LRC-i19bOg!wby0tj7M-$TXs~d)7t7*ty;-cV5<D%&(2*M3v4*NR7K>sYQi^-w-lQry@NbYE?|UH9yMX-ry{m+_Sm+xdH(|b%W`sD;zsraj*j4U!eVeLVyBhZF^JuoWao69+Evt_XeR2kC+oDwiuRUr+?LkJkJqVBG_@dHG^}o+J~gS`x<^Km+-dR1wF9qmA(EO~Mgurs=Wv=F4d1MDxJ{1Z8prc>j^ifBNsZ%lo#UkBc$3`6HR_Xf>eG_?_q0a)Y@PP3q`ko;QzJiHCx2Fwf1oqbuML;-zuV@2x5fWX;eWTy|89%_ox=ZaoB!Pw|2u{M
-          -8TQbE&g{3|GRDecN_k93je!p{&#EscMAWzZT@$g{&x!hyKVk=3;!P-!N&woaR^_5+`7V4b}9qweH^UdbTk^kM-ngL(<i&wFjh;8+U;r<qZBRTebgC@w^Et%M~%hlj7Y_TPWhosKRLWjDGlI?5<X3qV7(zLk;DXkzkN9Xd2w??!f-VJD*R!K`E$is7+x&>OPTH)i4~`oO02T-Dv4Jci5*ESv$pir@3@pyU9G=-6B{qJ8r<5h-~}8yXUFF!cI#P1uZL&<plNZ3(@yHvNtc_%9ye*b#hw(T<_@9g?fyQlu=Vp3xvQ)R!LVqwJ$*W<$$As7%L?KaS(o56WgQ;seQ9s~C`TJQX}*+4I9jtB@KnZ2)+l_+(pAN(QM=S_kSp?ut<Mvb
-          yS_E#%9UEhw%RSi$9xHT%b0=nuLY&y0Iq33!fXKVWMv1pg85$uaGhjKup}lST;*~$mIdX8fF9|9E@@XAX`Ny#iZU-?v_9uC?MQ`(SoA)tg^{t4NRom=Z%9ygt4z$2(y(rsrv-^AQ}-!#TOHuEIv{md8;Kp0c*@CFdPDBJedZ3paZMKD`!sxz<+$*3rQrfb80|%Vz@p4hUvwLJDisYLEQt*Lny0dD?sP@UiR$~Y*^{}m+Dv_77ngT)=M!i1jnr;gt7?uLiU&@cHJmCYtm8LOofV=D+dD&|wWpmivEEa+tEWy^Pu=dGI$QPBY3r%lro{=5K74+7pBgT=-KH9Hzic6QwY%JFcMF44clj8}U$&9_2%BHxtg6dy5naqZlqo0QMwzd0
-          c0VYy$N}5QymGei?c8~UZ?Bv$+em(dZ?CqAhxudT;cA<Bm~R~q`Z!+S<oXM_qT}BeaE^cFA*#HLFb?do5N#aTr~~9b{KcQR(q;E}O%0ZO<tMS=Nmv}l`gj$$cEqe`#^YN-DIY&b_KL(`AEx?+#6d{MTPS7z*Ut~r-6UbSg|v_bTPS^<^E(#L$FgFKQ^SLB(Q-78t{mvxsLoNRoRY7T?K=16VSBD|$Q~wpANwJTwc!tFzJFZ*zU<ULnZ_PA=F@^FLa1oi%^s;>CzE6r++C4m+ey(?9y_0RS9Ilk-dW9;$Ef+Ts~Yz)y>WN$jr*A1xL<akcaQ1Mwfl$({+J$J@7SYPL^!)?DbFe4XLVJhF1&Wt>h7-9c~Gl{54MYz3m2!EsPp_N
-          _qw-~GZI2^83V5nL<!cl1N(68j^Uq-i=4pgBn9Wl9l$S1o>53<AQlwfP!h<!ZaTzko>XpO+U|bZuSA^X0Jl8@IC*}WtD3(MwAxM33I(kOaD0AT7v%0{k&70&Z5Fw^S>&QcZi_|9Y?k?)(zxp=!zy=QKZBFY8zyxX?v~B2ZZ7tzYKPZ$gkHQ?tZhf;n!+t4xa|_$N<#C{x34;<ZedtFniS8De0IubS3bLVV^qLgE2wOF*`fhuDJy`h3Tg-6iraK&0zV8!dFiA9msFVOII9gWhj&chOw^n|-6*dHpR?K_b%jg=SoeTb6EA1Ag6;~L2J~(RnF@1fZ2;%h<r@&a2eee+JgWt~S4eF___h)%_taJ!y00$Q!1yV-?Ski2n8<0X6H<ME
-          |5i7Y@~OIq#K*%+6K4$<u-E#9!rmIW4q@b&GjUja5>XL0Vc1Cd7fZiC`>Ud<L9*eZ!1}0{HE4GEatohmY_qiq_q>f~3iR`^f_me*^z*Y03WWp46R`7>b&?VS-X)`ggLjEA(cvfs7tSL%R`?V}tFYL^S&IHXeKtIGPn@$+^K~7vS%YwPdzi&csEmbftD#4SB*PqMojgB-1GIf$LZ2|z8VJ&Y_}SSx9N@9!$nI7e(3;wIOsT$s(KqROH*DOjXXK80@f|0Tyj`zeVf{dbrBBZrV9uc*Qo`}2&gqRlm#=G`Gg}KFZq?Y;O-vPf6CP6T;dQ&G5Y!I<tmRlJ_u%_U@u1!|6v~4^rLcsGmMGCy+<wb6k>~~$O>)-O9}&X|b&y{5!NV*P
-          3Ji91q(3FOe*gLH2k+f)Hy>Yq@;={Oy+Wv79YJbW_)%vxfc;q{>fV)WZ=rwE6(a4BQjYg2g`lD&c+w81<*B{aHF?+~zZJrR)~Z0hNum$(3!?E@;u}l2;{bSC>QRhqLXEl$F0}N+%endvX6>GA4a-uyNkvS8q*OlZKpgivVaC;5Df)+iX`fS^DEf_MnmAAgUr};bweuv(%95_a$*gs}hASp_bZcPov4hBB#i5|Zn!Ea0fs4(=K!wT+9)5WzKi%qp&X&SU+^k~Ut0$DhOBpm(uF-c;GENR6w~qKBnWw%0EAhm|Cp^u8RqdBn<Q`rcpM+VqnaVA@yxh(3!t#8CNPK$@qMvbTSdrCgINPoSmB&@a`2R@8Rm$Byi7Nh`tTRWWRIhb+
-          s>$PO8C2qGMWNlS5~a-Tebo*#YlIokW3?Dr<(O|1W9lZo@rlDw{jd%qcK{e+>e&lfCM;V|XavJnACFk|r4X^{NLg>i6Ke!?%MH4DhRxIwHo^hhI7(o!#{Jf4{$RNIUx#-$i7Fs#{ajqm1T2o$r&5aJ9v8Dk`&<uEV>2Q1ilovu7pUpV<~oN}kQc6MupfbISiEkV41TZG!XN#@$a0saAPuHxX_ShU3V~il*fESJ&(8*`ic<w0+L+8r1ic#3vRJMr>n>LOEk<;W%@eaCt0`@aib+=man)8EomxWBp<I-2c+`X~l3|M!)UpbWCL2o729r*sidY)n;IwOEOIT-Jx}I+OBi~-d(3Sy>;<4<mWqu!Ne7d=H=VkSX?DzvY6;xxrBKo`B
-          qHem|+yIx#^rmiA&d|tDSC;B%lfMd_Hn|2aSuL^J+qzE2&t5_OmLI(~)ITs1d0dUf`WLJJha*x(RK4&qJYTIE$}j_rU)43WS8#ACJ!~t>ZToNVm2yXQM4<jJ1j@o13i_KC%z{#EQFzwQcWU$AkSGWHA&H~9tj5V8O5=3iaxf_Q{sZ^hDeC
+          c-p;O>u%e)w*Kur#cBo!q||XN<<itnGUzo^>~<zdI(xS$1_CY7Hc{O+MJ4vMJva|>p71=$#v&<+k|oCudd~c4EOOnrxVU)xIERPum9lJ}cp;l`DtI#R(-i*qzyAlWlUPuAuZ!W;)2HqbI3*#ZgcJCOWIK2h<%jAgShsXW;6oD75L|ob@DSd!8G(RtDo8|88p&Y7CLv1%^+^Ua6GSlll|`->5r58Nn!!`~$!Q!=4pv4ZxPATp=<r>1l{3f$i31WQF|`Lfzp&U3^MJy+pNW9Q;<8Z`&}pNHvv}5|Vu@Ko!db$Zm`7&el!Y`~W`fpABN`=qX_jOuiEH003h$^d5`MX}^9!4T=gmpx={jq7et)RF;7tjVEeG>md*_#cPFYOhA8+2>
+          {`QCW+lyQ8&F@$5et!c_C3u%7(cz3l)C(qq`EH|vCy^H>B%r)rS841jH!Nw?V^2Hn#coHjmvA;?F$p{BCmrQ}m%J>Q3Kc0U6j_qTfj3DA4`dw;GrGo=!<}Df9I&bC7)2IX-oM`ce&kkNaP#Kl%^%*2>vupGg7O%4U+seD1=J6-l=@Z>hIEl8T-XhT9gIW>&L+8_o@ZHiEMpTEGO@IF13D#nD0XezE)B~B&wT-MKzb?~Jr++B__ovYlQ<LL&k2Wp9Lt0+y_iIF++KA@dB&2sQF}*17I<i2jJ4T#r#DHG5MoLLZ<>c;O2oV<oP>%06^S|V#dzn(xM84-#TiW^D)<sj%;SvBVj94NWYoK7fs|D*ol`cO3$r*Pi&a`IEJ>$fLIe=>
+          zwkH_ENQVuyGyW$#WS=fNb*TYVVYtq^+!gcG^8klc8ef)rPJ56xA-w`P}S{Ff4ZF4*0;I`RMB0+0@x3TAgG4@O+5klr_rquMFP|zmMIPB6l4cl`$`v$?-);FOwpdOt<uSU6!Z-h_PAu1g$4T^3uxkTI^{H*qkyJueJDlBjx@eiANE1po-*OjyY!GeV2P)@NZ1yOg>&i&2<cSxq4?q`&=8>|w+fjM;TskgBDB$(bIM6Xvo51poaVwylQ2X%SY=Qa0_(&$>Cu{_F<%%?3Fsa3sZqe<fG*5$RI;NcPiW~wnBlkQPv8P#9JPXv>*S3-gPAT_!%}xY%yhw~9NO0<pZZ?IZF&}F=I4V<+QTK6`mVDTe3=MFBQ;CI%)@C?jWDxXP1)x;
+          i^Y-aiA$JyGAbtdbV_+Et?v5Es=fKNB-Ghv<{9}0F5vjs84d@-v6_KaW~fq4<c>x>iAJL<64BR05X_t~^Yr9DZYR7=sb3Ibs;rxx$L!xZ^-{slCENUdH2R<x0N4h-7O0Cxn%iV5Zshz+IW{Pn3cYgca11)}OgTn%OXhP7g_4-X*l~W&ImYsg5)K#Ol+`kG&AgP;J1?8Fsqpd?E?`Q+jIJRH;)<xH5qTWE#DxOv>*cVqc(5vm$Tf#{%S&|ne&pIa-*$Rz3f7azwJ{8H9#>%|Ye+5<*he#iWlSRGdp^m;c|$JjUs{oCmooO!gG*_KWp5?t<<AoI>Sqc1LofP%l00X<oMspN*r|m@vENBZAO}O{Euv7*05VXkrT%Dyxd8Tf5?vE9
+          mpyI9ax3{I_#_TkKm^Si^KiDzUNdfHA=&6MTkq|ancI5ahdo7aW4UH6e|;JLW$*O9?eu!>HfMpQxyL)bUS-iB&9k{TA^uk@3*ZoTl{<Fvr}V~P5rw-CG1V!5sAgy{4RA-35;=O&6wB6zw#qA*Y7DI^+RbTeytRuH_->1sZDhP<Jh~^GDmh(l+UZRb4mx~f^zNlFGD5)YCCYiiJwFL3VE*k%x2>qB3zmt@O8Y>4Tg61Nt;3+T(t(<;EZiFOr1T=@1<!Hqhwl1O4g{U`s$sz55O*ZSbOwAjA!nXQyak_4&d$!xtg<Ry$e^!C;R4bH?7?vH_H8~kYG!Z&R=R-8OE|OJ2qqPQb81p(Gx2jM|I6V!SRBsJCE<6lX88LIe@;5uaps9)
+          U`HhNNKC?HRt)NL8hjy(U(HDz(-8Ljc^}l?LC97LxKJ6u4@s0-q7TEtaM}lFFq{?%%AXI?gvG-1lROr1d4WeAvJbFU!1)CfB-xkYUjrh_ELAJNBcbXl89qf5n4Ic>!8z0wje$LVTK0B}DkfE7rKHe%B0P<N6*4$5OW*(;EFBwsQ%-zz2C`p*Lk~`;@GI(U<-`FZNk`IQrl33NQtU02$YtrJwIW2i!-l6y^FEG>bxbA0!4}eOWti>_ldo8lSVr%g^?0yk-N92B4o;?aABKH!PfoPJA8NeyR(iP+DwQQw%Jk<0PH`(vZNTWmNP`2YHnrXUi&)H}JVKud*zY1D3nWtAR&Z29?&tWRbwJ8}k1--=dF+t|%T~tZd)%+h^7zGqWw1vU
+          #!imh_bXXb5{8(rKM<9Y^uVnT*|xCZ<Q|=L<UTt+!+{KkaC&lbbRvg#eSnwB!UQhNweld;Rt{25Ga3u{709CSD8_wmvd`IO?7DYGX5)08nPUzJ6I<_3?n!EeNgw9SekeAOsWT?#I3mJiO$^9g%N9Z44Bex86v+Lt?)p5%Nl<OWGOJoDmpcmh{vDn)_i07S9Pjkhl*-~%dQ>wVTowYg*JbXEhj3Awc2ud;TIyD%TFFFUs{Ha-=eC>$HXK~4MdY_?z&DMz6q_TxgFH_zV2DE=HDTi?BDQe!*tWEJ?*jhIa&nyFhV~c^58+k9VsI*Ar<K?-h~1iG=VX=IRn#A8ChD}utF%Xo_Lg!yhp3Sstx_LrYC*VYSlvQ>Vp6+xj|?Tb)8dh9
+          2VUkvBsI4T`*60(;WRlKzFFmPn;b_qj_0c!M@^378pp{h$8pK=I=PQ))W@sTCnfctX^r;TD(z`WdxJ@)Mt-_V{;VW_Pp4w1)?Lc~Zkzwz7XLei|J^qKyDk2A3je!p{&!pa?-c%b+x+jg_}?k~@3#5hZTR0Q{O`8;->v!IDg5uY`QL5&-zog>w)x*J{C{`|9}+yaBYX++tO6#oQ5jh8;$R6U!(ksjkaz(fKib8Hv6@=c@rGtGmZC+x4?BbLRw`5esIfSm5vf?vDL<6y#|O75r2$+~!Y9cBtk+~Il9<4sw=eo2F9dH$7%uxjg+FL9f2J4<!;7hZA=7;$vEtBDiB+z=O5){OVn-6otSx=@Cr%|*Q|pzlW1~{5!L98Q&f&m0JvuwK
+          TMwstJ-qAzO^Z96c2c)ax>zUns7c!`_P8K5cL+sm_x5mxtsj`lU1d!OhDD?7>C<sd*6VmxRuH$yx&)^w>)=4|OM9zlciPZ#vr?YfY0av`QyDK=W8qUST~(|aYnQqWaz;M3^?8DF*SCgTIa90HR=Y*`kS{=Q88fi{HK#P}!!->^nDybUT-m{`VE)%WTqhY5EWwkmt6Yx8azVK!poco3OWNgHTBq2GqRa~zu8w(3J5u2RE_$EU!pN9NBuPP`HzcULRVHRhX;`<+lY+#QsoRvgtqyQn9gw=qwZx7|JmKUky&?DAK6CrvxF!qneHuQ<a#Z-a(r^JojP@cw;G)b>Uo=~uW0oo!Jh&t>^lP5VwwcovDaWeqM`lZA&T>8Vv0dEO&YX{&
+          &DK)8<yuv9+)zAlTCd?mG2uFX4b^EO+OWMdBwAbA85655b-P;XbhXs&ZmF|TOP#iss%=`F@aX-ghxe)BV$*G^A@}nJa+ll7y>>S+ICU3~k^FfR$&ax41&*q^>=x0**h86e@U4~k5=ZxgGK(CrnanF^1K-Y^NBH*2`MinbNBH(?lX#dtCLXRfiHF(7@t}|6_0_#Umoqy4J%=;=D-TiSWrT5Hj|<VpfsHyq{^HO7!kI3+M_d9}vdT|l!IQ8!jP>yvaOH?u(Tqm7f>J(uknAOizdlU$8;OIEjy6!r{I8!Lrn^bPa06)}3pP;tD(81Bo{i*+F-{E+!bQu`Ji4;4bE7&(op4INjyG%E=ZEdN#x8r9>|N}KEY^lUp!xoB?fbk{`(zq>
+          *qD!Vo(Q3$VLN-If~`!FS#Wzrl5HzRS9$Dw+FsF>^J!}}pC6;<^R{Z-$F#=Xx;5@&TH}7+e%w8#J=g9d2KZxIbiHMZUJ~JKr=>ingkRNFjk@sKR;#<cR_8&j8ZX)|T25S?W}?pXqulG>QqD*S#bpdAFpPEWz#d$?BlsudA}8=FNx?aE`|w+mXB3hth&hGVlmv3Gn-1`rCzV^6w!5G9D-mbW$8Ap^j-Q|8YRz8=T5cz3iGr4WI66D33v#!!$VH3XHjCWtEOOBzx5c7lI?a4eY20;`VU@eDU%|=c4U@VGcgtc|7Z>|fwZm&WLNDqSYuk~zrf>@hZo34xlF&T#-BFEGw=gUoj*D+cemmv2E5BX5F)DD)6*juOY|#k9lod#2g{_2d
+          #cjGXh93r_ymZnCTPjRAq}2wH#5<;MCQQ<wtd&>8OIqz1%0i}rq<lcC36Qi}QI>^F18cd3Oa-#E)}S%#@(oPp16nFHrqzPhETlFun;Qw0dupo<&RG|0fI5}jcEK|$OsKroiJ{-ef2$ix`BmLR;^)Do39N?;*lm6Jvb#dALl`+`OdJ$XZ7RYh?j9-sX6g55e^)d$3_e^GSRYkc!{V2f8~8+n*{yXz_f0%gz}*KGwja->pPzP6DBw4qfSnz$l9ZVLE*Ta6ze|Mq8~~-@#CZru3ZJ5A75IKIP0`;c&ju&%v2!|XR@X7QHOy|ehgr;o%2?>O8eDilGR$$-@$*yIN89@*^a)d~0U0icpPin;J|0UB?QW$3t*LDX5$hWmeUq+t!^X{e
+          M((H=-*FPj+x4mn*AG-!`t-bk-W~WMB^)btPH(iitgbcAEG>}NRbf{%F;(bIcu2X2*X^Ey%s+srmwln!gZ1O$L)A7E%7a0ru!M@1DACr38ZE;_q8n5+$x&PXL<}d?L3-5-muVyv80_#+za6@M_vy`h@9iHqA6|U)KHXfsM5taJL26g{QD@kPy=f%s-j#E2p?};JBJGe;j`t~rpkhhzq#aJnQ+uUp@~}m|LBoUAYJq%{MDOLxw9!c78%wxjAGm>aEEFmUE7FYx7+h#I2bVMT0&3;LYz5R(yHZ7Pf}~W=>%f}#IsxX@peY)P*kzwn95K4aGEMBO6R;?`tIBy2WmT)I5!-Bd4PZ>}=*9@+BL^YIibG+HHFx#1LK&MGf(n%&Jbc<I
+          -v(M8Alg!TiJ(=SyLPQ#P3ba_s{HfA#Dzz09R)-(Pdx)HF~${bHmO$XCYT>_<Hap$@#?D?5vu&s$|jf(%XF`eRTrXo%Xv1$_Zs%fLynA>yQ?A{)&RO)nJtg2RP+Cl#j9MsdG=NOTUlpzS*c#@?o^Y<)%>Z%)mD>sb9pIcZtkmgd|D$Gc^<1-%qo!pn*^c?uEt}Sf%;+XM{XY?7d?UBUdS?G**XCrine-YWYy<T1hpe&y%dkS5eY6M(>(lU>g*eFgl!xpqF4ilYcyXNo*Jy;!ka`D0(SF}r}fni;N|F%*ZPx#%M>FcF2<DZm7ea!#zsY^DoLiBRUooUJ-sH6RWKC(YzR06S8J5*>Y+(;RCw)%75HCeU%B~HND0&LG)l!%1xT+V
+          ?C9j<=cj$OI8^IIG%lHzz<kx;<r=&i%G+4+Q;g{9mM7*yucoxo9VT5B;#FC#TWaY-2YRt8#1kwmkqjFosFpc(I9{`|Z7}I1tB9rH4NkizwnU58rR%|{AB*=YhPM1@tVzq}TIM@j;|cJ_jhBm3WXB)KsSqHm>#LvT7IlH%<_5S_rZ;t~#SxACbZM!EHu<Z-X_ITfoz(=ay{(u3_<S1FZ~1t-q5grM$m6OnR$o5<ANEKYQT4Tx;rVJ#QHB{9|7x*QtHPIc@~yYB+_ry$uarBglLz%b%}^HBz}4ThU>1y<?<i}>MzwKoNR*xZki=nKR^z}CrExlIId7DF{{hu>|Iq
           B85/EOF
           python - <<'PYKEISHO'
           import os
@@ -1066,8 +1074,9 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/libretro/dosbox-pure.git dosbox-pure-3d
-          make -C dosbox-pure-3d -j"$(nproc)" BUILD=RELEASE C_DYNREC=1 \
-            LDFLAGS="-static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic"
+          make -C dosbox-pure-3d -j"$(nproc)" platform=windows BUILD=RELEASE C_DYNREC=1 \
+            LDFLAGS="-shared -Wl,--gc-sections -fno-ident -O2 -static-libgcc -static-libstdc++" \
+            LDLIBS="-Wl,-Bstatic -lpthread -Wl,-Bdynamic"
           DLL="$(find dosbox-pure-3d -maxdepth 2 -name 'dosbox_pure_libretro.dll' | head -n 1)"; test -n "$DLL"
           mkdir -p dosbox3d-dist && cp -f "$DLL" dosbox3d-dist/dosbox_pure_libretro.dll
           strip --strip-unneeded dosbox3d-dist/dosbox_pure_libretro.dll || true
