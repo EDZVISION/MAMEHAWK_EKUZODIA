@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="assets/bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="160" style="border-radius: 50%;" />
+  <img src="bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="160" style="border-radius: 50%;" />
   <br />
-  <img src="assets/bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="360" />
+  <img src="bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="360" />
 </p>
 
 <p align="center">
