@@ -1,4 +1,4 @@
-<p align="left">
+<p align="center">
   <img src="bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Round Logo" width="160" style="border-radius: 50%;" />
   <br />
   <img src="bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Yu-Gi-Oh Style" width="360" />
