@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/bizhawk-ekuzodia-logo.jpg" alt="BizHawk Ekuzodia — Exódia de Terno" width="180" />
+</p>
+
 # LEIA-ME — BizHawk Ekuzodia: Mudanças em Relação ao BizHawk Original [r37]
 
 O **BizHawk Ekuzodia** (`EmuHawk.exe`) estende o `TASEmulators/BizHawk` (`master`)
@@ -73,3 +77,30 @@ savestates, teclado completo, triggers analógicos, mouse, Lightgun e Pointer:
   - **Arcade:** `MAME`, `Flycast`, `Hollycast`, `Supermodel`, `Keisho`, `HypseusSinge`.
   - **DOS:** `DOSBoxPure`, `DOSBoxPure3D`, `DOSBox` | **MSX:** `BlueMSX`, `MSXHawk`.
 - **Roteamento zero-copy em `Database.cs` e `RomLoader.cs`:** reconhecimento automático de novas extensões e arquivos `.zip`/`.7z` sem carregar imagens gigantes (`.mmi`, `.vhd`, `.iso`, `.rvz`) na RAM.
+
+---
+
+## 5. Créditos e Origem dos Códigos e Projetos Upstream
+
+O **BizHawk Ekuzodia** integra e estende códigos de emuladores e projetos de código aberto de padrão mundial:
+
+- **BizHawk:** TASEmulators/BizHawk (GPL-2.0 / MIT) — equipe TASEmulators, adelikat, casualhacks, Ilari, zeromus, feos e comunidade TAS.
+- **MAME:** mamedev/mame (GPL-2.0+ / BSD-3-Clause) — Nicola Salmoria, Aaron Giles, cuavas, R. Belmont, Vas Crabb e desenvolvedores MAME.
+- **Flycast:** flyinghead/flycast (GPL-2.0) — flyinghead e colaboradores Flycast/reicast (Sega Dreamcast / NAOMI / NAOMI 2 / Atomiswave / System SP).
+- **Hollycast:** nexus382/Hollycast (GPL-2.0) — nexus382, flyinghead (Sega Hikaru, Valkyrie GPU, MIE).
+- **Dolphin:** dolphin-emu/dolphin e libretro/dolphin (GPL-2.0+) — Equipe Dolphin, ector, degasus, libretro (GameCube, Wii e Arcade Triforce).
+- **Keisho:** Keisho-Emu/Keisho (GPL-3.0) — Keisho-Emu, ElSemi (Model 2), Musashi 68k, YM7101/ymfm, SDL.
+- **Supermodel:** Bart Trzynadlowski, Nik Henson, Ian Curtis, Harry Tuttle, Spindizzi (GPL-3.0) — Sega Model 3 Arcade Emulator.
+- **DOSBox Pure & Pure 3D:** Bernhard Schelling (schellingb/dosbox-pure, GPL-2.0) — MS-DOS, 3dfx Voodoo Glide, Pentium Dynarec.
+- **EKA2L1:** pent0, WizzardSK, Carlos (Play-Emu/EKA2L1, WizzardSK/eka2l1-libretro, GPL-2.0) — Nokia N-Gage & Symbian OS.
+- **Zeebx:** ZeebxTeam/zeebx-emu (GPL-3.0 / MIT) — Zeebx Team, Tuxality, Henrique Silva (Qualcomm BREW 4.0.2 / Zeebo).
+- **Hypseus Singe:** Reznnate, DirtBagXon, Matt Ownby, Scott Duensing (Reznnate/hypseushw, GPL-2.0) — LaserDisc Arcade Daphne & Singe Lua.
+- **blueMSX & C-BIOS:** Daniel Vik, NYYRIKKI (GPL-2.0) e C-BIOS Association (C-BIOS MSX2/MSX2+).
+- **PX68k:** hissorii, Pu-ri-n, libretro (GPL-2.0) — Sharp X68000 / keropi.
+- **PicoDrive:** notaz, MAME Team, Dave (BSD-like) — Sega Pico & Mega Drive.
+- **Playdia:** AloysHF (AloysHF/PlaydiaEmu, MIT / GPL) — Bandai Playdia Quick Interactive System.
+- **v-bear:** PSGM Romhacking (PSGM-Romhacking/v-bear, GPL-3.0) — Funtech Super A'Can.
+- **ares:** Near, Luke Usher e colaboradores ares (ISC) — Pioneer LaserActive PAC-S1/PAC-N1.
+- **Caprice32:** Colin Phipps, Ulrich Doewich, dantoine (GPL-2.0) — Amstrad GX4000 / CPC.
+- **Geartowns:** Ignacio Sanchez (GPL-3.0) — Fujitsu FM Towns Marty.
+- **UAE:** Toni Wilen, Frode Solheim (FS-UAE), TASEmulators (GPL-2.0) — Amiga A1200 WHDLoad.
