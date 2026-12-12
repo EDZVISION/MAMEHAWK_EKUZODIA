@@ -628,8 +628,21 @@ jobs:
           printf '%s\n' "BIOS MAME Waterbox (coloque em Firmware/ ou Firmware/mame/):" "- Apple Bandai Pippin: pippin.zip (extensoes .pippin / .chd / .cue / .iso)" "- Philips CD-i: cdimono1.zip e opcional cdimono2.zip (extensoes .cdimono / .chd)" "- Monon Color: mononcol.zip opcional (extensoes .monon / .bin)" > packaged_output/Firmware/mame/LEIA-ME-CONSOLES.txt
           mkdir -p packaged_output/MAME/artwork
           printf '%s\n' "Coloque aqui os .zip de artwork externa de mini-games (ex.: gnw_dkong.zip) ou pastas com default.lay + .png/.svg." "O BizHawk injeta esses arquivos automaticamente no Waterbox VFS." > packaged_output/MAME/artwork/LEIA-ME.txt
-          [ -f ../../assets/bizhawk-ekuzodia-logo.jpg ] && cp -f ../../assets/bizhawk-ekuzodia-logo.jpg packaged_output/BizHawk-Ekuzodia-Logo.jpg || true
+          mkdir -p packaged_output/assets
+          [ -f ../../assets/bizhawk-ekuzodia-logo.png ] && cp -f ../../assets/bizhawk-ekuzodia-logo.png packaged_output/assets/bizhawk-ekuzodia-logo.png || true
+          [ -f ../../assets/bizhawk-ekuzodia-title.png ] && cp -f ../../assets/bizhawk-ekuzodia-title.png packaged_output/assets/bizhawk-ekuzodia-title.png || true
+          [ -f ../../assets/bizhawk-ekuzodia-logo.jpg ] && cp -f ../../assets/bizhawk-ekuzodia-logo.jpg packaged_output/assets/bizhawk-ekuzodia-logo.jpg && cp -f ../../assets/bizhawk-ekuzodia-logo.jpg packaged_output/BizHawk-Ekuzodia-Logo.jpg || true
           cat <<'EOF_LEIA_ME' > packaged_output/LEIA-ME.md
+          <p align="center">
+            <img src="assets/bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="160" style="border-radius: 50%;" />
+            <br />
+            <img src="assets/bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="360" />
+          </p>
+
+          <p align="center">
+            <strong>Português (Brasil)</strong> | <a href="README.md">English Version (README.md)</a>
+          </p>
+
           # LEIA-ME — BizHawk Ekuzodia: Mudanças em Relação ao BizHawk Original [r37]
 
           O **BizHawk Ekuzodia** (`EmuHawk.exe`) estende o `TASEmulators/BizHawk` (`master`)
@@ -706,8 +719,36 @@ jobs:
             - **DOS:** `DOSBoxPure`, `DOSBoxPure3D`, `DOSBox` | **MSX:** `BlueMSX`, `MSXHawk`.
           - **Roteamento zero-copy em `Database.cs` e `RomLoader.cs`:** reconhecimento automático de novas extensões e arquivos `.zip`/`.7z` sem carregar imagens gigantes (`.mmi`, `.vhd`, `.iso`, `.rvz`) na RAM.
 
+          ---
+
+          ## 5. Créditos e Origem dos Códigos e Projetos Upstream
+
+          O **BizHawk Ekuzodia** integra e estende códigos de emuladores e projetos de código aberto de padrão mundial:
+
+          - **BizHawk:** TASEmulators/BizHawk (GPL-2.0 / MIT) — equipe TASEmulators, adelikat, casualhacks, Ilari, zeromus, feos e comunidade TAS.
+          - **MAME:** mamedev/mame (GPL-2.0+ / BSD-3-Clause) — Nicola Salmoria, Aaron Giles, cuavas, R. Belmont, Vas Crabb e desenvolvedores MAME.
+          - **Flycast:** flyinghead/flycast (GPL-2.0) — flyinghead e colaboradores Flycast/reicast (Sega Dreamcast / NAOMI / NAOMI 2 / Atomiswave / System SP).
+          - **Hollycast:** nexus382/Hollycast (GPL-2.0) — nexus382, flyinghead (Sega Hikaru, Valkyrie GPU, MIE).
+          - **Dolphin:** dolphin-emu/dolphin e libretro/dolphin (GPL-2.0+) — Equipe Dolphin, ector, degasus, libretro (GameCube, Wii e Arcade Triforce).
+          - **Keisho:** Keisho-Emu/Keisho (GPL-3.0) — Keisho-Emu, ElSemi (Model 2), Musashi 68k, YM7101/ymfm, SDL.
+          - **Supermodel:** Bart Trzynadlowski, Nik Henson, Ian Curtis, Harry Tuttle, Spindizzi (GPL-3.0) — Sega Model 3 Arcade Emulator.
+          - **DOSBox Pure & Pure 3D:** Bernhard Schelling (schellingb/dosbox-pure, GPL-2.0) — MS-DOS, 3dfx Voodoo Glide, Pentium Dynarec.
+          - **EKA2L1:** pent0, WizzardSK, Carlos (Play-Emu/EKA2L1, WizzardSK/eka2l1-libretro, GPL-2.0) — Nokia N-Gage & Symbian OS.
+          - **Zeebx:** ZeebxTeam/zeebx-emu (GPL-3.0 / MIT) — Zeebx Team, Tuxality, Henrique Silva (Qualcomm BREW 4.0.2 / Zeebo).
+          - **Hypseus Singe:** Reznnate, DirtBagXon, Matt Ownby, Scott Duensing (Reznnate/hypseushw, GPL-2.0) — LaserDisc Arcade Daphne & Singe Lua.
+          - **blueMSX & C-BIOS:** Daniel Vik, NYYRIKKI (GPL-2.0) e C-BIOS Association (C-BIOS MSX2/MSX2+).
+          - **PX68k:** hissorii, Pu-ri-n, libretro (GPL-2.0) — Sharp X68000 / keropi.
+          - **PicoDrive:** notaz, MAME Team, Dave (BSD-like) — Sega Pico & Mega Drive.
+          - **Playdia:** AloysHF (AloysHF/PlaydiaEmu, MIT / GPL) — Bandai Playdia Quick Interactive System.
+          - **v-bear:** PSGM Romhacking (PSGM-Romhacking/v-bear, GPL-3.0) — Funtech Super A'Can.
+          - **ares:** Near, Luke Usher e colaboradores ares (ISC) — Pioneer LaserActive PAC-S1/PAC-N1.
+          - **Caprice32:** Colin Phipps, Ulrich Doewich, dantoine (GPL-2.0) — Amstrad GX4000 / CPC.
+          - **Geartowns:** Ignacio Sanchez (GPL-3.0) — Fujitsu FM Towns Marty.
+          - **UAE:** Toni Wilen, Frode Solheim (FS-UAE), TASEmulators (GPL-2.0) — Amiga A1200 WHDLoad.
+
           EOF_LEIA_ME
-          test -f packaged_output/EmuHawk.exe && test -f packaged_output/dll/libmamearcade.wbx.zst && test -f packaged_output/gamedb/mame_machines.txt && test -f packaged_output/LEIA-ME.md
+          [ -f ../../README.md ] && cp -f ../../README.md packaged_output/README.md || cp -f packaged_output/LEIA-ME.md packaged_output/README.md
+          test -f packaged_output/EmuHawk.exe && test -f packaged_output/dll/libmamearcade.wbx.zst && test -f packaged_output/gamedb/mame_machines.txt && test -f packaged_output/LEIA-ME.md && test -f packaged_output/README.md
           (cd packaged_output && tar --zstd -cf ../../../bizhawk-packaged-base.tar.zst .)
           MAME_VER="$(grep -oE 'BARE_BUILD_VERSION[[:space:]]+"[^"]+"' waterbox/mame-arcade/mame/makefile | head -n 1 | cut -d'"' -f2 || echo "master")"
           echo "mame_ver=${MAME_VER}" >> "$GITHUB_OUTPUT"
@@ -832,21 +873,21 @@ jobs:
           set -euo pipefail
           git clone --depth 1 --recursive https://github.com/nexus382/Hollycast.git hollycast
           python3 -c 'import base64,sys,zlib; exec(compile(zlib.decompress(base64.b85decode("".join(sys.stdin.read().split()))).decode(),"patch-hollycast-libretro.py","exec"),{"__name__":"__main__"})' hollycast <<'B85/EOF'
-          c-qBV{a4$#(*8O5E2i$AVv{s{b-BHvp(l_)xf>GRBy8Kap+3S^9Bm!hN0K32miKRe&&VHfzJPSwUCwE-rO`8wMw-z`GB00jMN({CGrmRn4TN`U6!5*GVHm{=qMQ*GKq3{4iDLgHZU8QY*4a_F+3$90oi>!<ve&dfoc&hsUQXXT7tQu*tJY~3Lm~)pI*H`o+uf}Xf$!frL@F>nDhQ0yciU&zf+`VIT;B&Cz(>a2;8wz9{|%g<wNF3pzp*Ns6&r_vP!P!UNzn93-pOLI+v)V7hR+ouyqhmOSHOngQ*Ne3797G3P+w9oG6qJmSaj(S1SPILWIi<o^{r|V03d`K1hNtmHLCm(Fm9rbGHeR!S7hijWg1(CWog-4rbZBil$&803}KXk
-          awl*Z_i9F@hOggZi4cL1HG_FP5Y(`MNEpVd@JCP;2@b;waxtxh*sWlSX3WZ<Ch9NKyIo3;(_5c$S~CWGf!na6d6=j@RxTJ<=FkB6a#8Oef4G8sLH!3Kr5)lVvNJQA31?>vwVbVu<8$(jwwP41q9)3)@<J6EU7J(uY_Q?LOy}T0mO9;mEPXs{H##4CcCX**HaE(d^adN6nK0Db4QO}zxjAY<rwgkZJLBAQ5OG!8i3^^jH!!CvQi@n|+G_T8=L-hbK$hz5#z2<Zo&G?Uvd&raJ(;2+?+h{jV(DI**v+ipNp<X|mi7ED<|f_z5S76hTSYB3y0z!W(+LFK8r^O!9alC4<Ck~sPQUugyQ5C0RsH2YrTTDqXaElsFdoBBr`}Y{ti@xi
-          n_s>Tr19?XYIDTC5fN?45pk)oLqR3wiYOLv+w%t%Ck*ojh+F^iZZ)6kVCQhIfu=HBG-JG}0q2dl!Y<_)GO;HeEjMP;vm4@nyAzCVQSLELE2ErQV-cHirfko*{Q!-SS(J{Z=5(p!Lk$eZ6)bIK-UQ6u1as4)$__=~Sf&$jslXW#v1wTc18!t!sQV=wqQ~2|6Z(<Ff5yC0E$U9726R*rL&jZmSu<;<fi?#neW@~cas{QBc?nCHJE>k}vKY~;%UV{1RDy-31tq|smS8+OKr3xs20BW|$ysZhoac{|Gwla;pi~2)m%i^Es^WbyvvU37qSdtRVnH{u(iR8BLbC4c928%oDYJr91m1(^6Sox*_q1i2r>%Me)ej@?WH1&~VH*Ls%Z9}V
-          y<&fdnH@B<lbCr(A2st(1YA+>qGu--j+i~7Xc!4K_>vJYmd6Af)TxZ1+}#QTsjxd#$~2HTBf|KsXvDVI*o&C$3U))qLZuh6g|d)}VIanYJJb$tsPM_%f{dg}G44s5)7!<$tPeMg-r7F73nG<C#ojOs1dLpPQ)z07+#*g_h0)>0SMw#~jvu*nAWO!*pcN_|5>j*I3hTjG44p68kmJnC7A-#58Sr=l%n1+a+`CUaSrfE!e%b1uwa(hj`S6LZk^(2om)+}M9`!O;8RlGGs^}U=TsuoL;nUW|mo6PLKFwZd;9#f7$(YKJI27)SjAH@>*FoR|jxUq8&Y3K@&$2V(OL_ngsVq8^mUWp7eR5|9(na}9VCV-#p)d6u;#0RDglAk*mB-w!
-          3=vT(5jhHa$t-BoTevS4B+geS<`mC?7Q3PSh|{{G*bQAuE^VdRIes8%Z>DL?@ZliUdFsdY7da0><ytF~O-`<Tiv5bi%MyhVm(1hTg=^|DZf38F2#=~VFh2iZj(04iaWrGf-3&o9jf)i(V>9=TWL4Ichul!+{21;bKdd7nj{`nrUL>d+ce+P?>R^wTnG$AT7oB(tpHSi$mn)SD(weEt*uz5_C-YG<@0?=8%#;pfDGqqnMj3oEzIF+WtI3=%!MNgyAPUVLtBih@<|DHqbUs!6Y7XS44q*))!CoJJ`8wcNrM#Cv+r#tTy~?w#DVrg!2pamtp;JcbvKX%dwxCi4g4&)S;fOiXjLXZgUCsx^(-tm_zBsuKpa$Cq;Q6OiopD7yDsIfv
-          mfh&qKiVhV`g!x{^5mr1wU5r)jkES?8D8mT)&V?IbL>wxZe`v@jH|s}TOFD)NJ?rkb$)Ec!r@9riA3(~N+(Cu_qWo$@fL|(7Dy#18Rr%|jFHDaC8Cbiok)d|%EBXw+-ZD7{L*ZAoNfz>Y1{`x>zUCuGKzZc&g)4%MFh4Mw}*ZtNA`6z98zIg=*iLEF63JLPedc?o(P=Q*t%GVLy1&wwdx1XH`|MdaNp_oair+v5U|*c@nd9LS6I`WWoB6Rb`NKzG2=WugdGcmgBwKGJ_RzRbcFcS?NKM-uAB|X+t`I1{RSf*52Rv_%tPdg^X=~+uz4;On^8-gZy4Zm@<uw;#=-L7ke^gfOpY?@N+y;w^z0y1OVTK3=xqfd2EE*j^2MU`oVJBF
-          BlgX9>2NmTiWj~>#1D+8MB-x!ER?1-vxoSgJw)#tbQ{85{ZL6V_=;3SD2c}yrqR(P-X#pKQg2A9Oeg-BNy)f}++5Aa)%(koG8=-Mo|Kq|^=11iRhPO^Y>}%x)dX{P!;x7oeps^cz+dqxO#+bC&EPyT&N<7M6E(>w`%duan57Rkj=UY?$eG=vpiG~}CBaYz0yB^-nD|bR+m5quh>_-7i}9pzzY?&V4m8yLa73V&mA5ZjttI~#3x#{Q2P357b;u^vM~Dk5USHq~n03dA1X0v7;GvufD!~Z%e45Jk)AyW=9-ma8r(fdQsd8NV%X!uCP+r!#F_~aCPKC_%@0?7al@>nHxt)C@)u{RH?asdMznOjC*?l`xut0flcNN!bL2jr$4kAfy
-          !p1qmM_2<VOwb|oMhdr3=O_ksE%rngXq+I<@^qP8EL|X*HeJD(6X_6Pdt^*Q;^qjq>%HT87f#~}=nLj~&ocMV<0@~L@a!of;3E+dy2PO(BYYmX^q(Yq6TGq2E#tU&earFvoe32YA37XP0^v~T-!lHXmq`6%bO{qmu!-%?TDQ&w4*diguP=xTM*$J;(=?YdT1tL_X4Z5C&(J5Fs(G3hx)eSTAsD(=%=Vc^{ZVX}<Q4JK;X6T=lW*j@B&f#%ZfumNLB9kW1GQ9S$9hh-vT7|VBZ+i96VF=C=2GFuPu6^qTftmmGyVs4)XFt%niDU{-bcpLdJ&A}s=CGF#A1Gjei^z%(K8-Ks;7ve@vJd1g~kgm>!6rF1z<9+$4GKP)F^l62b*{s
-          q|<9Q1oK7wHnXM0vjMkS#RZUiAWbcTrR=}dRv>*M@$^(y@RZi}agc+dX>1J!28tnUEc2oUIizZphk>*}>b5evmP#aoC7pq%3fw>~!f#YIQgEz)2K06rk#bvs*wWQ1;-Y0tX(0}ed_PnIcL2-gztB0`boNgNkB%dsr~ps*Hp;NPV!$_`l$%f53s!>9WO|0@%dzb!-#l&g&h6uV%kK5-{ic1~Y4@9-`gXV3YxZMjwhoNB(>KFdul<s3Um*dQ=<{2fxUQg5+WMqf7u`Q3BeJOJqT4yP>y1XY+3VS-sODAL%7Ry~GKdPITE#+P`RTQwj4LWaK~=nkOOLZ>kFgKUSv)H}XEuyEyUbj}WREvQV04C+JK(~7u~0}(!s6(3Lj=RX38NdR
-          !D9(+GQR+grL9Hz4HE&kooh2bZ)~=IKkIhd=goE>ZDs#n@1E6<T1_<CO>C~4$_?=&s{J-bc_Ec>#-W*3mFH4hOCQAznOCjG!5~Scp$0SWm}OL}7gVH4Fw!jOJMc%;#M$xMI&>aARj^)TozY|C2b?d<%|4TA|5(e<l07GrID3a05EZb@Kp1dVv0F^8e<nqpu<I1P&hUD4$xx;#!egWt^6Q_;xviC@8Sr;=p2@R+CST0mF?H9O`(LI#pK<?8=1CUc;cqZ~*NNu$6Q9eye<trb!$>u0gv8ak{P&ZdO~ijD=Qz1X%Fnd(>QrRKHxB0eYMcNLWXXDutK>kIBAqm5OO+g$U%pybn*;01Kn{9Wo9``izy}WlK7V&Ny+oK^9zZEuCZ~4_
-          yVhJo@#MD;&*}~v4&>&*lvL^KHP5$4w|0DUGBB6kG|n#A13pkXF(G4$1B1U`A7UblZwu-1wA#Wm*YuXP68c2pbxuXzNkuV+HjeF!R=t1H>7FO54&WiZ@<6SFosG3k@*Imy`(L@CLgM}OnEVllf!wSO<mQ*J2Un#7G#Ves&1J%j&j~M@QD5GyGUcLCQZt&`XqnE6gS()KvejLP*Ez|Z>c=eaj6YMdk2~GwL9W?Mx1a`lODnM(apl8`yW}4=2hI1@n0o!<Ebmou{)eA6#IwRCH#XzLAoDI9h5Ki^)T(^*85S=V3PZdsiLWv~P&|}_S{8Y_+HhSe13$t&^uetBN9HQr#hI!6N9I!L2ueA+$cqdn!0qP0w=qXAyq}8C!^0-*?86rP
-          TMJen6?_9*u$K>W3u*e=W4Lk?g@#P2^hbDRK;4)Up0F?3HGR)uB>RI@B)RCX+$J`jH~Yad;ZZt(3xlc`Bx$>mcBdC~995D_<k*HfmrfUq!V?{S-iBx`zlgW(nP*5U81b<TEB*nm(A$=5v!9&FRQ38uyOg+hD45>kp>caDV*!#1EODJ_H%v)|P9xGAMJg)TGxNvJ;1$+Rg3kQ;&j62p2C{^QKYyETSDiw|Cs2t=r}vZJW0RaoR^Lajb1+uCFBZNzflI&O>lJ<mFgZznqU88Oe<FTZgIy~d<%41YAp}+W!+}^XJDQYHh;5{O&D5C4Z!&3!@if}owHVUD#1W;+$qLwL{(g4cwExrjd{J-UmkP7xXN{!FKCkzF!?_iIYNz9TAYl5z
-          40Gd;8JG+2YOwPwK9x#VdNA-z<;=Bo6V3b28kjo~ynBbmaZo`hta_E!tYCY2VOe^}@>YITga2zB+l^S@;Q45c&d0XKTZM)KYv8q-C;dn9P+$$b?%C-F4Y&$V3#<Wnlvr;W;8DMA*Vn+RKY?|$PDh`>I$i_o^AlK~*1-Do1lH$uCdU(4|GNfOuV3%3niz<s>({|+wwlKXxB{=SPCxe^chTK-y{h{pVCMACj7B^A7X0}qWYY7|@wevZqfWh>i<`gMCvSBGTVbHHcCXp(+sE~8<Dgh9{1Mzu5+SI;W31}!daH9fAD!Ec=BK1e$BZ&87$>RygaP!A;O_44QTI7fCnnhn_t(_v2v&ZocjE4EQHQ-N7W7wqyW}tHI=bxlJMEPVZ);ay
-          F>wXr=PT=KWxmSH_&itMwJdlK`@jCW_bXJvM5`RaHoQ+C_jdoa|F676w6kyNx=p~gRoK>7Vr%N{&gm6Xz2XtQVoq<d5T8luQ)!*ACCOv4Ab0j5oIGLmi_TfQ-|Q~Uo|3wFhHA9CAAt5bL%UY|2jE@cjaajhqIysDxP|U<df8qInpWDq<8HIro_5{4`;oAj4Ll{7_d}5T-LuovW;X*K20sS3e)-9+rx(TE1n+mZabfZ9rjNQ4_%IB-c*i&n?1@dT<<uwS-mYbuCgW=Vjjb$i0wq1g-&(K<`){^kOV9Luy)hgI_TA&n@AA#xyq#(O0NG_*I3*lT3FFLrCeQG%@eCj3nQWHO4^lH)G3s@sRKR6!5jJ-)nCxaFfu??3HvR^8y)Rp5
-          KJ>tE9`SEW8U8I3ejIPxP^*Dq+hfAGZ5zqo#LoZOY4QI7hmKT2
+          c-qBVdvn{kuK(Nq6sWq>NU`g@x;Z^gosJW`Y0f%!uI+ByTV*wjMA>X*N<&hKbF#Ug{SK&y<yRivb~iIkB@zUF1OX5PmFLg4Vkx#R8Q-G(3Zfe|4*6c$FpTm!QSO)uAh8N3M6v%8F9eT5=k%!G9`<{UUKc9xVbFHopZ?bDf0(`Z&fDFSPNUZ?M??_dbQ;UO*SlNq!yveEiBw>Ys30)T-kpG53aUg{^MU|)2p<{u!fOfB{a0{y+CBNW|H`UqRBRH3LP03ACqc6(c_Yi^ey=x#20qt_7+rnYxd7%vK)IPUS#StDKm$p^$PpOja@nIk2ueK1X8|<@4Xk<@03d<}gt8V9HLiUP88=Zz6*dJ8YBCC#GL0?6vNY{AQ)37t%FU<>hA^r?
+          xf^<nj~Yg-{Fkq>MTk(yhQUTW6x6VQNbnO;_#>!_1qZ)|SWGJgb}g8qIkGCKsrt+Cu2;h2^g3XiHVm6DVe@Mmhl$b?;ev5x`Ub$4^XBmQ{RP|#8r&Hf><Ep>$<=J8nB5693c5Cq&&W60VN%JOnkvI864hjUY0k8>!F=1yY|xgKUf-6LkEh*M@8iH3414|dMm4A2V7{3XL$lk0Zf{tyQ44x~SU1?66rRJFtHw^!@E|<foQcRFV#`UVJ=k4ruq|6wn%$NyE8X7EmX&;R*5XWNToHH9vG`)?S(-S_eBNny;-;4M_$d~QZgGjK;7+WvrW#*6i|grzf^Lnkw^ptz^TGJ#O}96!|MKRj*Xz`Oxy_*79UdCMLj{Z{Y-gr7lQOUIMC<04
+          KWu5dIlR~$vu{MiTXIZ1Dx64ANx345h1?khcFm2Vq5_i9zr0zGr*7{YE)396=9}h}H&fuE64&UZny^guNyn>|na=Er1mA81qg#}Z7^k&yL9Gdi!#GpUC~$%hm5^(cj%Vuhs2e~748|3#9A#dG%-aNWb3~OBiO{u7H{?=*J0@b&vJPx+<lIp9bLOMRJB}L#vBZDIqEJohO`!pFToXRyp1Eq6H8()3gO0z{nK!+FN`kzCEzFzNFLGLp==D`2YeFi)BGZBjU{FhW+`B+)bzKEI&eq9&(mJ`1Unh4q59&gt0YYzm-@8=h+j6eu=J|Q2?KtI<9%N-B4$7r;-`P1RKSx#O4H*f%g;7AfPDs3yj%l8Bnk^LX$K1`?SWt&;WWYV<m+$nB
+          {T*s{QO$0uW}n`xW?zI{QSPB<ry7o#Gp48*2@Uv?129&{1YFb^jiB7yibAPyI#kLmkho*Q_&jOMw%BA8GshF`ii)MqQOuUwA}ah)ObB<W6JAjfkeekMNtI%JBppt#mpk)0Trqm>1mq@+RZf+7gC7bQdjd^qri#KQPS=G|f8!7HIpb~+d(@T{<5tibl`e^>IrfBgXDo-#=gjA5S^1{L?H!vZ2CzWv(}nkdjATR5+S!NB@U(N<Z7+sTbd`*8x_vo=;fJF^?kax4<)w-*amBT>qz0djE<g9E&-g5Ronr?(WlknkM#QCXTV@;+Ah-;}0C0Vobac*S!EK(MkwDS|xXWnKnKZ4(WE7AaCzKx2=LCKb5{14ra7jSDVHllqNmY^OcFjkQ
+          Qi<4AFi5SSORwR!T#{(7Zh|SXfeyQ(!<f^itJoD?2`(F@(YZk=>0oYXg7EGjlX(&({pSS_LE%~|lWk5e1B&xX!pjPQF_&z_sRx&I#JHKiDk4TyRe|xvUj^I=k>;ZjQ|{#)G}5G5Q86(K?+8}qQ@JZFWx<c(7K+O{Ch|DsJ{!e?ddZ{*G@vfdc$F$)j_tA&&)BDsIL75#t%k7Xx^nbzm&M6qlq@=@*f4XUwyY!p&)TR$Kqi+Sfk{2J`3g*GBN4`txnot)&$4`EK7=l&s(+Za+|(hgr6btO!!Li>{Gw9y@<)4k(Yx1qwlzcJ)0&`BKwLUQlx>U2F5n0%RVb)45+oWkSDHzC6}GFzpm@^3jWH1KE<<R*_5qB76RJ+Rq9ZD<%#)7O
+          >Nh_+@A}QN_R)uT@7jIm=(O89?VeQOg&t-dz#}Cm{^a0M=1t7F+S_&1p_wqrKrN@v_w87?T<I#2*qh(!<d_D*R(3YtBC*FpsRSjH!e)mt@;IPGG_kuEt0-1^cqFkmi;u{^G9Mmi$AWSe_rcI|=A?~{vbNntIhm)3(9z_MAH;I(T*kgng=wKD$9ua_81X+bjj8uepjqSSaw!QVQhD`y5W3%-QA~vQM!!#DMW=^=&1S+s;q2%RYnHRjEz92S;XE~FoQH?7V_|Uc!uT?vKxUARkU#YX)D5{O=L7OKPN4w5#mI<<QZZK+SrnR!<8SY9cp(*=6HDB07~l%@Mz++(!Rp{pG^z)Tql&Up!*czR6Gm!98s++<tuVr%SFor+EK@H?TN*QF
+          -yDzn^9fh7@r5FJU_1kolqIlHn%3MI;=T3|eQwZW2>0|uEzRI-QW2pfmN87Dr$M|)5nN>6kU^Ol{)9=%_z1Ci8jq*Xml<T{gO^oGOvC!JeUXXF+$hn=MG<PsbN;}QYc6?MIC#u95La(KaGM-P@Jy0aZc?Tx{T*y=!Q!Cesp|ogC@fMnMU)yu;D+}uZ}#AzkvIt-Id{+$l<C4<8aHJqFj>jtPT+=xlRNu{JhIemIrNln*D|bTHUZ5b8WR}g?cEQZ&WhjVQt1|M!HB4M8L=r1ki|I_FVFD>%%<zcf+%Vka97O;m0*OA0-Dhdv-bjxUdoJMpkI>SnQ%-KszuRoS6wx^37KNzPK7MY?~F{LlQljtxt)C@lc@3S?asgNznXvF*?m3N
+          umpK;cOBMCL9VDX31dke!X^d4N7w`Jn4mrzjTN4@&X5e6n(Too&?J|f$LTS-+`0rd8@dKDC(<Rt8IcK%h*tpIZ4Qo`eK<)vU?|vV^eA=zJgoA11<rvY0zMKUp-)^Ya=>SyNB>E%SK%v1T{DjR+_wVW-<eP`382T}T_{`%!)wN04pORr3@%|p2{v`SdF?itz@?u;>*YD|;3y=*dl=?QL@U8B!OVxQ!5IaFQ?&^5T(`n|A_PO%O3*%1sXq$siWDT-Is!M$)Ax<Slms2IkQ*D-S<tV*hOJhT>{yRUY}V~XRRodkXW~)Y*+SNQe-SPag&oWj4&z^`tJdyev-EjIqCYlP_KR>L*Yzz|9?QkU{D;URik|W)Rs%&8O{~VmY#Z;wtb=l~
+          V8CS3kCEh@sBxh@2%C6uq%(2mgZV6Zn>+nt8NsX9aRcNdkftWVR`y@&D3Ae>SZI|sEa*A`E^_Fb#+GdxNQP_^nr96taH`jN6iN%E9xLNZsYFUx(aCxyzzfwf`;FR0#vJ<}!Fs!joC>FgMAP*;@<q*<(n3Bw4uVJtJS?oTf1%U6nf1>Wk51x%s1OT*8&z1{Ve<{B6zoZR!CK~XnVvBU<iv4RV4idaXU_4k;|zw)VcR+Gb%*UwL#N*!w1<f^TL;EMq0TU#Hh#qkv6M2H>Qb*mJWo(59bJ^xO}BUHiY!Yy@Ar<KW~<e24+hQ&ig}TZvf#ywoJ9?}TIEt{b)j2O#uXKjpei}-WtH#wiua*8&(F$A(uT31m$@68{PBtijLxw3uw1$=
+          mr7~TEQwB6L@*4TFusBY+?UX%_64Xctu4y0m<YM!UYbd1vfcgtwBPHVwYx*qmGgVEf7(3iv{7kSiMp<8S0sq3_S=NZGpU3-iOj64x{%shR(gV{*OOq7rqa+@-HzEty?#zbmJB1@lD;;-M_iI6f43~1SI-1}9}}JFBa=I{qt(kXmxBM;6`2QjMy5$t4-FtHWVymH5UoSEoOJ(8h&qwise6;*4eN@f%~FT^KriLpKNE9T3(GR&@5VfrfB#IpnA2lQuQU3;40|yX|Cz|s?7qieVOp;f(C-JnkdyyR+)aj&Yubv4r*r)82R)yl|4htD(vOfIsps`6%9_t4%(wL<F|=jHdW*ZKEi183Ci5*!+UA!(tcy+C`eI9aaIyK;GHq_(*?jT(
+          Z*~tcyMKU6zJ1QFC3dZaf#Si>Cmxv;>HO9YWA63!ol7%fc)Oqz*A+R?imhBHEM!7)VetQ#hnV2v+fv#*>$b3Ln_bk_qJSv85vs`>sVK(K*0FQmX%64@`e&)2gM6(Mpi~TRBD@JnUh$<~??sfKbPgaA)TcsFwA%E#@?)N-C0_tJ$Gv{LP$w?ktBHH_p2rvte#tkHc5T9VC~Udeu;pfs65p}mKB%_bwBOotbJv!ebz5$3A1q%c>x-qu6|%XlY^6^TOZv`M$kgkRV63@#>Y6G?rTV>Bf9aSB`5NNv_hv0P(WK>W&4u=pt$4jtCLo*Vr$xU^GE4lnBC#unTse&UVeX%()7wWn<+@Dv5sEFBN<QA$B=;%rDVF;RSy*CjeJaBs#?$%1
+          JpD)JDLfyV8U07*QRxawIXc<1oK1)a*?(_i_FsBCBVS|>o3OJFTkvm9SihI>6>Py?F;Ff!!jFqYOgdhyEl!D;9-!GOaf3zv%ziVV!!gz>XzHg}@Lv(B7TA?bn%Q@)V0v81NYYOfYS-z)EUwkTD&ldr>PwcO_rV<OGdhWD>GgM_c%91UQL6NSA|7`@dy+RLWrW<HBo&MV*oGbdfG_FeQ(k;XYeaRuFVj9H-VG9FSCFXPL55g>qyk$!cQy@EQlZnA>@t*!8qUo8v39>k+i9p;tVh{cin3(|i&1}@Zr4@Cl8RWW(%F{zJvu3<Wc^k8QwnwE+j8lf8+!B$zFy!L4AXb%Pn?!h^w;f&4cN8vRX!+}kcFU1fAf&g<)u;?M>s}0mrPBF
+          {3g?Z7=`1#U5g<cOjwbsn(mOT_V1_1ZRbC|&*#k+eq=G<e%eaAoU`WOH?*zfD?z<GgaT&Y`Y<o~4ug5{rU5&@;!~w!Wrd1I3TK|BhiKe?Ho)A8;msRtPNE93!mbxt&l<EJ&MiwXSy9U`8t{LuW2co696X*|tM{?1`K{xI1W(}CX}=rZ%MS^jz^{LL@?JAs$4?VHf#FfAy;Tg4hFz!m1YXStcpW`uq7U#oegd!05Agc*1YVyW;Pv?_#_<5J|9t|l!LZq1XBfy!_dkVSyVE{KhHLn>o-)t9`(1SRsb1B8kYVohkBmk;`xgB9C*;(N(ebzT=c8V;Ux=H(IqzQU2)0H+r`<ujKXi_p{nkObT>2W`Oj9Cgz<sEi-DanEvKXDat@fw1
+          OUH~VEGZ}L{e%JZYj|_>_lWzPiWAd(hx=>dbOftDG&^zgw}`{pl}q{q#9i{2WgUGO4tw3T8*gV<UwLr_;^zzNYhi)P)%ZA9-nA@v3;VzRy7w#8!9=Yb!Zy6k9`|<twg0aoMZB|b>Ap?Cv31ziS9DL5+h33?W^%<na>at&aw(~W>1w#n*V5#%T#`Hc5KSM@`g!lPJ8bt?W>0BfVxgMb%@5%AIp=n%_z&QBjyH7eR>pPo(2P6i9w#5VE171U&fvJ;Zg*!>AKm;&wz&>QO0dxn;XLf0o}9G%Ib%QkF?^dJJ~_?o;(9d2`{r%jSVlLqM?DFA@WWAZVw{A|)FGF0<`Z&n*D_6$akc--QPyY*6>Z|LE!c$pSKF|qEqz}f3@4#;bN}$0
+          ;_z3m=Z4=we(4v@07o;xXnBvs8T~b!(Y-j+!xH*Irba8_dKoJfa#`4f%^eITyZK6>s_&;wJ|BMCN4aw!p5Ql__-C;U{|pO1>vSAwG{A7231QrEjP%cW7yn|m{Qp`}kuC
           B85/EOF
           cmake -S hollycast -B hollycast/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
             -DLIBRETRO=ON -DUSE_HIKARU=ON -DUSE_OPENGL=ON \
@@ -948,7 +989,7 @@ jobs:
         with:
           msystem: MINGW64
           update: true
-          install: git make curl unzip
+          install: git make curl unzip diffutils nasm
           pacboy: cmake:p ninja:p toolchain:p zlib:p libogg:p libvorbis:p
       - name: Compilar hypseushw_libretro.dll (Reznnate/hypseushw LaserDisc / Singe Lua)
         shell: msys2 {0}
@@ -959,6 +1000,8 @@ jobs:
             (cd hypseus && bash tools/fetch-deps.sh)
           fi
           cmake -S hypseus/libretro -B hypseus/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DFFMPEG_SH="$(cygpath -m /usr/bin/sh.exe)" \
+            -DFFMPEG_MAKE="$(cygpath -m /usr/bin/make.exe)" \
             -DCMAKE_SHARED_LINKER_FLAGS="-static-libgcc -static-libstdc++ -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic"
           cmake --build hypseus/build --parallel
           DLL="$(find hypseus/build -name 'hypseushw_libretro.dll' -o -name '*hypseus*libretro*.dll' | head -n 1)"; test -n "$DLL"
