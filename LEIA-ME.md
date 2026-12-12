@@ -1,5 +1,11 @@
 <p align="center">
-  <img src="bizhawk-ekuzodia-logo.jpg" alt="BizHawk Ekuzodia — Exódia de Terno" width="180" />
+  <img src="assets/bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="160" style="border-radius: 50%;" />
+  <br />
+  <img src="assets/bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="360" />
+</p>
+
+<p align="center">
+  <strong>Português (Brasil)</strong> | <a href="README.md">English Version (README.md)</a>
 </p>
 
 # LEIA-ME — BizHawk Ekuzodia: Mudanças em Relação ao BizHawk Original [r37]
