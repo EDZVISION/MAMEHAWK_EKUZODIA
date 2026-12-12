@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/bizhawk-ekuzodia-logo.jpg" alt="BizHawk Ekuzodia — Exódia de Terno" width="180" />
+  <img src="bizhawk-ekuzodia-logo.jpg" alt="BizHawk Ekuzodia — Exódia de Terno" width="180" />
 </p>
 
 # LEIA-ME — BizHawk Ekuzodia: Mudanças em Relação ao BizHawk Original [r37]
