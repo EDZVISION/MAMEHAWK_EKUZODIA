@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="assets/bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="120" style="vertical-align: middle; margin-right: 16px; border-radius: 50%;" />
-  <img src="assets/bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="340" style="vertical-align: middle;" />
+  <img src="bizhawk-ekuzodia-logo.png" alt="BizHawk Ekuzodia — Exódia Redondo" width="120" style="vertical-align: middle; margin-right: 16px; border-radius: 50%;" />
+  <img src="bizhawk-ekuzodia-title.png" alt="BizHawk Ekuzodia — Estilo Yu-Gi-Oh!" width="340" style="vertical-align: middle;" />
 </p>
 
 <p align="center">
