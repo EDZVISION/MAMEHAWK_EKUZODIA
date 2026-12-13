@@ -1,4 +1,4 @@
-name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37 - Playdia + Zeebx states]"
+name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37 - Zeebx video + states]"
 
 on:
   workflow_dispatch:
@@ -580,6 +580,17 @@ jobs:
           xQCz*zrk-uunlZpLFP}OS%2A_mTBH0$=pUesTx2fo31#s0Hg!#w7vqbpRWG3)^@??ou|Omg7Mjk3GD4}PLg@T8&_^13&RO)fq^Z~1{Heij_`XzGgFOMl@W@}N$d&tKgku0*^U9w;_9s~Poawl-Rv;<*HAHJvgr}apPT#C0DoD10kpYjG*zhHEbMTDR<}82%AHL%*<@I;I0shVpEDv8X*XpT*Mz<~9oDxGrx;;kjRL8Ds|6i%{?AbFiL<9QB?qERg%?$=)jaY+0iS@FJz3F6N@&X66K>qk=x$^A)0e^KlWd
           B85/EOF
 
+      - name: Usar CPU por padrão no Zeebx nativo
+        shell: python
+        run: |
+          from pathlib import Path
+          p = Path("work/BizHawk/src/BizHawk.Emulation.Cores/Libretro/Zeebx.cs")
+          src = p.read_text(encoding="utf-8")
+          key = "public bool SoftwareRasterizer { get; set; } = false;"
+          if src.count(key) != 1:
+              raise SystemExit("Zeebx.cs mudou")
+          p.write_text(src.replace(key, key.replace("false", "true")), encoding="utf-8")
+
       - name: Ajustar savestates variáveis do Zeebx no Open Advanced
         run: |
           python3 - <<'PY_ZEEBX'
@@ -1014,10 +1025,31 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           git clone --depth 1 --recursive https://github.com/ZeebxTeam/zeebx-emu.git zeebx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Zeebx - vídeo por software e aviso de fonte sem repetição
+        shell: python
+        run: |
+          from pathlib import Path
+          p = Path("zeebx/frontends/libretro/src/lib.rs")
+          src = p.read_text(encoding="utf-8")
+          for old, new in [
+              ("Rasterizer (restart); auto|software", "Rasterizer (restart); software|auto"),
+              ("frames: 180,", 'frames: if text.starts_with("No tectoy.ttf") { 1 } else { 180 },'),
+          ]:
+              if src.count(old) != 1:
+                  raise SystemExit("Zeebx mudou: " + old)
+              src = src.replace(old, new)
+          p.write_text(src, encoding="utf-8")
+      - name: Compilar e verificar a DLL do Zeebx
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
           Push-Location zeebx
           try {
             cargo build --release --locked -p zeebx-libretro
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             python3 tools/verify_core.py target/release/zeebx_libretro.dll
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } finally {
             Pop-Location
           }
