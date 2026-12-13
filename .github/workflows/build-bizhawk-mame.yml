@@ -1,4 +1,4 @@
-name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r38 - GearTowns + DOSBox Pure + UCRT64]"
+name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r38.1 - UCRT64 + cache MAME]"
 
 on:
   workflow_dispatch:
@@ -661,7 +661,32 @@ jobs:
           p.write_text(src, encoding="utf-8")
           PY_ZEEBX
 
+      - name: Identificar fontes e opções do MAME
+        id: mame-key
+        run: |
+          set -euo pipefail
+          mame=work/BizHawk/waterbox/mame-arcade/mame
+          recipe=.github/workflows/build-bizhawk-mame.yml
+          digest=$(
+            {
+              git -C work/BizHawk rev-parse HEAD
+              git -C "$mame" rev-parse HEAD
+              sha256sum "$mame"/src/mame/exports.{cpp,h}
+              printf '%s\n' "$CLANG_VERSION" "$MUSL_COMMIT" "$SDL2_VERSION" "$CC"
+              sed -n '/^      - name: Instalar Clang/,/^      - name: Clonar blueMSX/p; /^      - name: Compilar libmamearcade/,/^      - name: Validar binário MAME/p' "$recipe"
+            } | sha256sum | cut -d' ' -f1
+          )
+          echo "key=mame-wbx-v1-$RUNNER_OS-$RUNNER_ARCH-$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Recuperar MAME já compilado
+        id: mame-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: work/BizHawk/Assets/dll/libmamearcade.wbx.zst
+          key: ${{ steps.mame-key.outputs.key }}
+
       - name: Compilar libmamearcade.wbx.zst
+        if: steps.mame-cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           WBX_DIR="$(realpath work/BizHawk/waterbox)"; MAME_DIR="$WBX_DIR/mame-arcade/mame"; OBJ_DIR="$WBX_DIR/mame-arcade/obj/release"
@@ -676,8 +701,20 @@ jobs:
           test -n "$WBX_BIN"
           cp -f "$WBX_BIN" "$OBJ_DIR/libmamearcade.wbx"
           strip --strip-all -wK "mame_*" -K "co_clean" -K "ecl_seal" -K "__wbxsysinfo" "$OBJ_DIR/libmamearcade.wbx"
-          zstd --stdout --ultra -22 --threads=0 "$OBJ_DIR/libmamearcade.wbx" > "work/BizHawk/Assets/dll/libmamearcade.wbx.zst"
+          zstd --stdout -10 --threads=0 "$OBJ_DIR/libmamearcade.wbx" > "work/BizHawk/Assets/dll/libmamearcade.wbx.zst"
           ls -lh "work/BizHawk/Assets/dll/libmamearcade.wbx.zst"
+
+      - name: Validar binário MAME
+        run: |
+          test -s work/BizHawk/Assets/dll/libmamearcade.wbx.zst
+          zstd -t work/BizHawk/Assets/dll/libmamearcade.wbx.zst
+
+      - name: Salvar MAME antes de compilar o EmuHawk
+        if: steps.mame-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: work/BizHawk/Assets/dll/libmamearcade.wbx.zst
+          key: ${{ steps.mame-key.outputs.key }}
 
       - name: Compilar BizHawk e empacotar Windows x64
         id: pkg_bizhawk
