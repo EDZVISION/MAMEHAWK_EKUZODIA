@@ -1,4 +1,4 @@
-name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37]"
+name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37 - Playdia fix]"
 
 on:
   workflow_dispatch:
@@ -440,6 +440,12 @@ jobs:
           B85/EOF
           make -C work/BizHawk/waterbox/pokemini -j4 install
           ls -lh work/BizHawk/Assets/dll/pokemini.wbx.zst
+          echo "Playdia fix - vinculando libunwind ao Playdia e ao v-bear"
+          for core in playdia vbear; do
+            mk="work/BizHawk/waterbox/$core/Makefile"
+            sed -i -E 's|^LDFLAGS := (src/target/[^ ]+\.a)$|EXTRA_LIBS := \1 -lunwind|' "$mk"
+            grep -E '^EXTRA_LIBS := src/target/[^ ]+\.a -lunwind$' "$mk"
+          done
           (cd work/BizHawk/waterbox/playdia/src && RUSTFLAGS="-C relocation-model=static -C code-model=large -C target-feature=+crt-static" cargo build --release --target x86_64-unknown-linux-musl -p playdiaemu-libretro)
           test -f work/BizHawk/waterbox/playdia/src/target/x86_64-unknown-linux-musl/release/libplaydiaemu.a
           make -C work/BizHawk/waterbox/playdia -j4 install
