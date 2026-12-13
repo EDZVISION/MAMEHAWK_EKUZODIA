@@ -1,4 +1,4 @@
-name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37 - Playdia fix]"
+name: "BizHawk Ekuzodia — Compilar Waterbox & Multi-Core Pack [r37 - Playdia + Zeebx states]"
 
 on:
   workflow_dispatch:
@@ -579,6 +579,53 @@ jobs:
           6XOD?{qkYAtDtM5D0{!LAmE6nZcm!d2eDkk*N^E0}I7)DHm;SkfKX4}(n8+jHwk<p^1GgCAFVW~9%~&o|Mf0B5{Z|oC9l@oVIy!X-ofDMo^!-g$^SqU~BxZ`YUVTpT%Ovo=8*%xc8T{oJNtVhhTKn^Q=s5&bNB!IJCDAM;m)Mg8)f`VfE{Q|p$y%R7aCxALN`SAgq7u7+03Vn3a+yObeqN8fm7rh=d!?Y7>v75@F@;adGFv#Hn@WtuB#1+`7vhR|5EHQ%GRudWiyg2xSCqWqsY8$d2(nkKIL)&Jbo*#K6&nfdj`$p2Rz2bcNGHxl&{Pwj5K{T}lR9<9T+X+!b^EZS!9y3Sb*tM?df;JMrAHrlkoZ$c>;_2W*y+qimW{d-Y@w6
           xQCz*zrk-uunlZpLFP}OS%2A_mTBH0$=pUesTx2fo31#s0Hg!#w7vqbpRWG3)^@??ou|Omg7Mjk3GD4}PLg@T8&_^13&RO)fq^Z~1{Heij_`XzGgFOMl@W@}N$d&tKgku0*^U9w;_9s~Poawl-Rv;<*HAHJvgr}apPT#C0DoD10kpYjG*zhHEbMTDR<}82%AHL%*<@I;I0shVpEDv8X*XpT*Mz<~9oDxGrx;;kjRL8Ds|6i%{?AbFiL<9QB?qERg%?$=)jaY+0iS@FJz3F6N@&X66K>qk=x$^A)0e^KlWd
           B85/EOF
+
+      - name: Ajustar savestates variáveis do Zeebx no Open Advanced
+        run: |
+          python3 - <<'PY_ZEEBX'
+          from pathlib import Path
+          p = Path("work/BizHawk/src/BizHawk.Emulation.Cores/Libretro/Libretro.IStatable.cs")
+          src = p.read_text(encoding="utf-8-sig")
+          def replace_once(old, new):
+              global src
+              if src.count(old) != 1:
+                  raise SystemExit("Libretro.IStatable.cs mudou: " + old)
+              src = src.replace(old, new)
+          replace_once("public bool AvoidRewind => false;", """
+                  private bool IsZeebx => Description.LibraryName == "Zeebx";
+                  public bool AvoidRewind => IsZeebx;
+
+                  // Zeebx reports the actual payload size, which can grow after boot.
+                  private void PrepareZeebxState(int len)
+                  {
+                      if (len <= 0 || len > 256 * 1024 * 1024)
+                          throw new InvalidDataException("Invalid or unavailable Zeebx state.");
+                      if (len > _stateBuf.Length)
+                          _stateBuf = new byte[len];
+                  }""".strip())
+          replace_once("var len = checked((int)api.retro_serialize_size());",
+              "var len = checked((int)api.retro_serialize_size());\n            if (IsZeebx) PrepareZeebxState(len);")
+          replace_once("api.retro_serialize(_stateBuf, len);", """if (!api.retro_serialize(_stateBuf, len) && IsZeebx)
+                          throw new InvalidDataException("Zeebx failed to save state.");""")
+          replace_once("var len = reader.ReadInt32();", """var len = reader.ReadInt32();
+                      if (IsZeebx) PrepareZeebxState(len);""")
+          replace_once("_ = reader.Read(_stateBuf, 0, len);", """if (IsZeebx)
+                      {
+                          for (int offset = 0; offset < len;)
+                          {
+                              int count = reader.Read(_stateBuf, offset, len - offset);
+                              if (count == 0) throw new EndOfStreamException();
+                              offset += count;
+                          }
+                      }
+                      else
+                      {
+                          _ = reader.Read(_stateBuf, 0, len);
+                      }""")
+          replace_once("api.retro_unserialize(_stateBuf, len);", """if (!api.retro_unserialize(_stateBuf, len) && IsZeebx)
+                          throw new InvalidDataException("Zeebx failed to restore state.");""")
+          p.write_text(src, encoding="utf-8")
+          PY_ZEEBX
 
       - name: Compilar BizHawk e empacotar Windows x64
         id: pkg_bizhawk
